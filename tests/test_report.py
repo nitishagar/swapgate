@@ -48,3 +48,17 @@ def test_html_escapes_outputs():
     assert "Swap receipt: FAIL" in page
     assert "content_hash" not in page  # field shown as `hash ...`
     assert "hash " in page
+
+
+def test_markdown_verify_instruction_matches_signature_state():
+    signed = _receipt()
+    text = to_markdown(signed)
+    assert "swapgate verify --receipt receipt.json --key" in text
+
+    unsigned = _receipt()
+    unsigned["signature_scheme"] = "none"
+    unsigned["content_hash"] = ""
+    unsigned["signature"] = ""
+    text = to_markdown(unsigned)
+    assert "swapgate verify" not in text
+    assert "unsigned" in text.lower()

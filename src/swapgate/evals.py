@@ -1,8 +1,8 @@
 """Eval suites: schema, heuristic rubric synthesis, human approval gate.
 
 Rubrics are synthesised offline from cluster templates (heuristic checks).
-An LLM-authored rubric pass is a live-only upgrade; the suite format is the
-same either way. Nothing becomes a runnable suite until a human approves it:
+An LLM-authored rubric pass is available via `--rubrics llm` (recorded fixtures
+or a live OpenAI-compatible provider); the suite format is the same either way. Nothing becomes a runnable suite until a human approves it:
 `build-evals` writes `<out>.pending.json`; `--approve` finalises it.
 """
 

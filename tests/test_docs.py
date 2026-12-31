@@ -70,6 +70,7 @@ def test_action_metadata_shape():
               encoding="utf-8") as fh:
         publish = fh.read()
     assert "tags: ['v*']" not in publish
+    assert "v[0-9]+.[0-9]+.[0-9]+" in publish
 
 
 def test_packaging_metadata_present():

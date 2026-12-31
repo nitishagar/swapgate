@@ -25,4 +25,4 @@ Suite `ollama-local-support` v0.1.0 — 12 cases, judge `deterministic`.
 | `hinglish-refund-days` | pass | pass | no |
 | `hinglish-upi-complaint` | fail | pass | no |
 
-_Verify: `swapgate verify --receipt receipt.json` (none)_
+_Unsigned receipt; no signature to verify._

@@ -61,7 +61,10 @@ SemVer. Release tagging is the maintainer's call.
   signatures are optional, `run-scheduled`/`manifest` documented, and Bharat
   pack wording no longer implies `--bharat-pack` injects templates.
 - Publish workflow tag filter no longer fires on moving `v0` tags; it matches
-  semver tags (`v[0-9]*.[0-9]*.[0-9]*`).
+  exact semver tags (`v[0-9]+.[0-9]+.[0-9]+`).
+- Markdown report verify instructions now include the required `--key` for
+  signed receipts and label unsigned receipts instead of printing an unusable
+  `swapgate verify` command.
 
 ### Security
 

@@ -71,7 +71,11 @@ def to_markdown(receipt: dict[str, Any]) -> str:
             lines.append("Candidate said:")
             lines.append("")
             lines.append(f"```\n{_fence(str(case.get('candidate_output', '')))}\n```")
-    lines += ["", f"_Verify: `swapgate verify --receipt receipt.json` ({receipt.get('signature_scheme')})_"]
+    if receipt.get("signature_scheme") == "hmac-sha256-v1":
+        lines += ["", "_Verify: `swapgate verify --receipt receipt.json --key KEYFILE` "
+                      "(hmac-sha256-v1)_"]
+    else:
+        lines += ["", "_Unsigned receipt; no signature to verify._"]
     return "\n".join(lines) + "\n"
 
 
