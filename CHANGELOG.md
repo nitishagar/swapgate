@@ -46,9 +46,9 @@ SemVer. Release tagging is the maintainer's call.
   section against promptfoo/DeepEval/Inspect AI/Langfuse with links, and a
   contributor guide plus issue/PR templates and Contributor Covenant.
 - Real local-model example in `examples/ollama-swap/` (Ollama
-  `qwen2.5:1.5b` vs `llama3.2:1b`, synthetic, AI-written, not reviewed by a
-  person English/Hindi/Hinglish suite, receipt and report) with commands,
-  hardware, date and limitations.
+  `qwen2.5:1.5b` vs `llama3.2:1b`, English/Hindi/Hinglish suite that is
+  synthetic, AI-written, not reviewed by a person; receipt and report) with
+  commands, hardware, date and limitations.
 - `ruff check .` gate in local/CI docs (dev dependency only; core stays
   stdlib-only, now enforced for all non-stdlib absolute imports by
   `tests/test_diet.py`).

@@ -107,9 +107,11 @@ def test_funding_manifest_valid_shape_and_plan_doc():
     with open(os.path.join(ROOT, "funding.json"), encoding="utf-8") as fh:
         data = json.load(fh)
     plan = data["funding"]["plans"][0]
-    assert plan["status"] in ("active", "inactive")
+    assert plan["status"] == "inactive"
     assert len(plan["description"]) <= 500
     assert "docs/funding-plan.md" in plan["description"]
+    assert "FOSS United" not in plan["name"]
+    assert "FOSS United" not in plan["description"]
     assert isinstance(plan.get("milestones"), list) and plan["milestones"]
     plan_doc = os.path.join(DOCS, "funding-plan.md")
     assert os.path.exists(plan_doc)
