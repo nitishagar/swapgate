@@ -1,6 +1,6 @@
 {
   "name": "swapgate",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "SwapGate SDK: swap-receipt types and offline verification for Node.",
   "repository": {
     "type": "git",

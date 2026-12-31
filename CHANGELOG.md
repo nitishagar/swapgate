@@ -5,6 +5,27 @@ SemVer. Release tagging is the maintainer's call.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-31
+
+### Fixed
+
+- `capture` now redacts strings inside `TraceEvent.tool_calls` (including
+  sec-MCP tool arguments) and `metadata`, in addition to `messages` and
+  `output`, so tool arguments no longer bypass `--redact`.
+- `swapgate compare` and the MCP `compare_models` tool now refuse pending
+  (`*.pending.json`) and unapproved suites (exit 1 / JSON-RPC error), matching
+  the documented human-approval gate already enforced by `run-scheduled`.
+- The OpenAI-compatible provider omits the `Authorization` header when no API
+  key is set, so keyless local endpoints (Ollama/vLLM) get no empty bearer
+  token.
+
+### Changed
+
+- Version bumped to 0.3.1 (package, MCP manifest, npm SDK, Action pin, demo).
+- The full SwapGate 1.0 funding plan moved to `docs/funding-plan.md`;
+  `funding.json` now carries a <=500-character summary, a `milestones` list,
+  and the validator-valid `inactive` plan status.
+
 ## [0.3.0] - 2026-12-31
 
 ### Added

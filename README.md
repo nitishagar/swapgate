@@ -17,7 +17,7 @@ traces → capture → build-evals → compare → swap receipt (pass/fail)
 
 - **Capture** real traffic: LiteLLM callbacks, OpenTelemetry GenAI spans, sec-MCP logs.
 - **Redact** before storage by default: deterministic pseudonymisation, profiles for generic and DPDP-aware Indian PII.
-- **Build evals** by clustering traces; `--approve` finalises the pending suite (scheduled runs refuse unapproved suites).
+- **Build evals** by clustering traces; `--approve` finalises the pending suite (`compare`, MCP `compare_models`, and scheduled runs refuse pending/unapproved suites).
 - **Compare** baseline vs candidate with deterministic, LLM (recorded-fixture), or typed-decision judges.
 - **Ship the receipt**: swap receipt (sign with `--sign`/`--key`) + Markdown/HTML
   report; the GitHub Action fails the PR on regression.
