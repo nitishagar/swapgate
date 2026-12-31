@@ -1,0 +1,64 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Nitish Agarwal",
+    "email": "nitishagar@gmail.com",
+    "description": "I am an engineering leader based in India and the maintainer of SwapGate (GitHub: nitishagar). I lead engineering work on AI agents, and I spoke about MCP at PyCon AU. I maintain SwapGate as an independent open-source project.",
+    "webpageUrl": {
+      "url": "https://github.com/nitishagar",
+      "wellKnown": "https://github.com/nitishagar/swapgate/blob/main/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "swapgate",
+      "name": "SwapGate",
+      "description": "SwapGate turns LiteLLM traces, OpenTelemetry spans and MCP logs into evaluation tests. It pseudonymizes sensitive data before storing the traces, and a person approves the generated tests. It then compares the current model with a candidate model, and its GitHub Action fails a pull request if quality regresses. It runs locally and includes a CLI, an MCP server, and PyPI and npm packages. It is an early-stage project that I want to bring to a stable 1.0 release.",
+      "webpageUrl": {
+        "url": "https://github.com/nitishagar/swapgate",
+        "wellKnown": "https://github.com/nitishagar/swapgate/blob/main/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/nitishagar/swapgate",
+        "wellKnown": "https://github.com/nitishagar/swapgate/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "developer-tools",
+        "artificial-intelligence",
+        "machine-learning",
+        "devops",
+        "privacy",
+        "software-engineering"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank-transfer",
+        "type": "bank",
+        "description": "Bank transfer in India. I will share payment details privately when FOSS United contacts me."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "swapgate-2027",
+        "status": "active",
+        "name": "SwapGate 1.0 and model-swap benchmark (9 months)",
+        "description": "Requesting a one-time grant of INR 250,000 from FOSS United for nine months of development, starting when the grant begins. SwapGate is still an early project, and I have been developing it in my spare time. The published examples mostly use mock providers because I have not been able to fund regular live testing.\n\nBudget: INR 190,000 for my part-time development and maintenance work; INR 45,000 for model API usage during live tests and the public benchmark; INR 15,000 for workshop and community costs.\n\nMilestone 1 (months 1–2): Release v1 of the CLI and GitHub Action. Resume development, review open issues, stabilize the CLI commands and file formats, and publish migration notes from 0.2. Test installation on Linux, macOS and Windows, then release SwapGate 1.0 on PyPI together with a matching GitHub Action release. Include an offline quick-start check in CI.\n\nMilestone 2 (months 3–5): Improve trace importers and add providers. Extend the existing LiteLLM and OpenTelemetry importers to support standard OTLP JSON exports, streaming-response traces and multi-turn conversations. Add provider presets and separate credentials per model, and test them live with Sarvam and with Llama and Qwen served locally through Ollama.\n\nMilestone 3 (months 6–7): Publish a public model-swap regression benchmark. Publish a benchmark built from synthetic and hand-written traces, including English, Hindi and Hinglish cases and MCP tool-use cases. Include the test data, scripts and results comparing at least three models, with notes on cost and limitations. Do not publish private user data.\n\nMilestone 4 (months 8–9): Write tutorials and run an Indian community workshop. Publish written tutorials and a short recorded walkthrough covering tracing, redaction, building tests and adding the GitHub Action. Offer a hands-on workshop or talk to a FOSS United or Python community group in India, and publish the workshop material in the repository.\n\nCommunity: I will do at least one community activity each quarter. In the first quarter I will post a release and planning update on the FOSS United forum; in the second I will write about moving an application to open-weight models; in the third I will share the benchmark and hold or propose the workshop or talk.\n\nAfter the grant: SwapGate will remain under the Apache-2.0 license. I plan to keep maintaining it, with continued support from GitHub Sponsors and, if useful, a follow-up grant.",
+        "amount": 250000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank-transfer"
+        ]
+      }
+    ]
+  }
+}
