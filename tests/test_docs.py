@@ -56,11 +56,20 @@ def test_every_page_links_home_and_has_title():
 
 
 def test_action_metadata_shape():
-    with open(os.path.join(ROOT, "action", "action.yml"), encoding="utf-8") as fh:
+    assert not os.path.exists(os.path.join(ROOT, "action", "action.yml"))
+    with open(os.path.join(ROOT, "action.yml"), encoding="utf-8") as fh:
         text = fh.read()
     for required in ["name:", "description:", "inputs:", "runs:", "suite:",
                      "fail-under:", "max-regression:", "upload-artifact"]:
         assert required in text, required
+    from swapgate import __version__
+
+    assert f"swapgate=={__version__}" in text
+    assert "${GITHUB_ACTION_PATH}/.." not in text
+    with open(os.path.join(ROOT, ".github", "workflows", "publish.yml"),
+              encoding="utf-8") as fh:
+        publish = fh.read()
+    assert "tags: ['v*']" not in publish
 
 
 def test_packaging_metadata_present():
