@@ -16,7 +16,7 @@ def _suite_file(tmp_path, approved: bool = True) -> str:
                  tags=["smoke"]),
     ])
     if approved:
-        suite.metadata["approved"] = {"by": "human", "at": "2026-12-31T00:00:00+00:00"}
+        suite.metadata["approved"] = {"by": "test-fixture (not human-reviewed)", "at": "2026-12-31T00:00:00+00:00"}
     path = str(tmp_path / "suite.json")
     save_suite(suite, path)
     return path

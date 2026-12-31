@@ -13,10 +13,11 @@ example and a sanity check of the CLI, not a benchmark.
 - Candidate model: `llama3.2:1b` (Ollama id `baf6a787fdff`, 1.3 GB)
 - Hardware: Linux x86_64, Intel Core i5-7260U (2 cores / 4 threads),
   15 GiB RAM, CPU-only (Intel Iris Plus 640 integrated graphics, no CUDA GPU)
-- Suite: 12 hand-authored synthetic cases (4 English, 4 Hindi Devanagari,
-  4 Hinglish); no real user data or real PII. Placeholder `<PAN_a1b2c3>` is a
-  made-up pseudonym token.
-- Judge: `deterministic` (hand-written regex/length/JSON key checks)
+- Suite: 12 cases, synthetic, AI-written, not reviewed by a person
+  (4 English, 4 Hindi Devanagari, 4 Hinglish); no real user data or real PII.
+  Placeholder `<PAN_a1b2c3>` is a made-up pseudonym token.
+- Judge: `deterministic` (regex/length/JSON key checks; synthetic, AI-written,
+  not reviewed by a person)
 - Gate flags: `--fail-under 0.5 --max-regression 0.1`
 - Receipt: `receipt.json` (unsigned, `signature_scheme: "none"`); report:
   `report.md`
@@ -59,9 +60,10 @@ Per-case result: both passed `en-baggage`, `en-refund-delay`,
 - **No live judge or human audit:** no LLM judge, no human scoring, no cost or
   latency comparison was recorded (the receipt stores pass rates and outputs
   only).
-- **Synthetic data only:** prompts are hand-written; there is no production
-  trace capture, redaction, or rubric-synthesis step in this example. See the
-  README 60-second demo for the offline capture/approve/compare path.
+- **Synthetic data only:** prompts and judge checks are synthetic, AI-written,
+  not reviewed by a person; there is no production trace capture, redaction, or
+  rubric-synthesis step in this example. See the README 60-second demo for the
+  offline capture/approve/compare path.
 - **Local environment:** CPU-only Ollama with default sampling settings; a
   different Ollama version/quantization/hardware could produce different
   answers.

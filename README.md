@@ -170,7 +170,8 @@ GitHub Pages site · `examples/ollama-swap/` real local-model comparison ·
   (recorded prompts/verdicts); there is no live judge flag.
 - Mock providers prove gate mechanics, not model quality. See
   `examples/ollama-swap/` for one small real local comparison with stated
-  limitations.
+  limitations; its synthetic suite and judge checks are AI-written and not
+  reviewed by a person.
 - HMAC receipts are tamper-evident, not third-party-verifiable (Ed25519 is the
   documented upgrade path).
 

@@ -16,7 +16,7 @@ def _suite(path: str, approved: bool = True) -> str:
                  rubric=[{"type": "contains", "values": ["refund", "policy"]}]),
     ])
     if approved:
-        suite.metadata["approved"] = {"by": "human", "at": "2026-10-28T00:00:00+00:00"}
+        suite.metadata["approved"] = {"by": "test-fixture (not human-reviewed)", "at": "2026-10-28T00:00:00+00:00"}
     save_suite(suite, path)
     return path
 
