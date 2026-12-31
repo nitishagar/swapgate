@@ -44,7 +44,7 @@ FONT = _font()
 PROMPT_W = int(FONT.getlength("$ "))
 
 CMD1 = "pip install swapgate"
-OUT1 = "Successfully installed swapgate-0.3.0"
+OUT1 = "Successfully installed swapgate-0.3.1"
 CMD2A = "swapgate compare --suite examples/sarvam-swap/suite.json \\"
 CMD2B = "  --baseline mock:parity --candidate mock:regress \\"
 CMD2C = "  --fail-under 0.5"

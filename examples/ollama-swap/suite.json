@@ -356,9 +356,9 @@
   "metadata": {
     "approved": {
       "at": "2026-12-31T00:00:00+00:00",
-      "by": "hand-authored example"
+      "by": "synthetic, AI-written, not reviewed by a person"
     },
-    "notes": "Synthetic English/Hindi/Hinglish support prompts; deterministic judge checks are illustrative, not semantic ground truth.",
+    "notes": "Synthetic, AI-written, not reviewed by a person; English/Hindi/Hinglish support prompts; deterministic judge checks are illustrative, not semantic ground truth.",
     "synthetic": true
   },
   "name": "ollama-local-support",

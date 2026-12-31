@@ -19,7 +19,10 @@ swapgate compare --suite suite.json \
   --out receipt.json --report report.md
 ```
 
-`report.md` in this directory is the checked-in output of that run. Note both
+`report.md` in this directory is the checked-in output of that run. The
+checked-in `suite.json` carries an example-fixture approval marker
+(`by: "example-fixture (not human-reviewed)"`, dated when the fixture was
+prepared) so the example can pass the gate; it is not a human review. Note both
 providers score 0.5: the heuristic rubrics are unreviewed drafts (see the pending
 suite), which is exactly why the approval gate exists — review and tighten them
 before trusting the verdict.

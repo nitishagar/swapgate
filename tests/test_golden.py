@@ -22,7 +22,7 @@ def _fixed_suite(path: str) -> None:
                  rubric=[{"type": "contains", "values": ["baggage", "allowance"]},
                          {"type": "min_length", "value": 30}],
                  tags=["golden"]),
-    ]), path)
+    ], metadata={"approved": {"by": "test-fixture (not human-reviewed)", "at": "2026-10-28T00:00:00+00:00"}}), path)
 
 
 def _normalized(receipt: dict) -> dict:

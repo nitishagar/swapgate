@@ -16,6 +16,7 @@ from .evals import (
     load_suite,
     pending_path_for,
     save_suite,
+    unapproved_reason,
 )
 from .ingest import parse_litellm, parse_otel_span, parse_secmcp
 from .judges.llm import FixtureCompleter
@@ -124,6 +125,10 @@ def _judge_for(args: argparse.Namespace):  # noqa: ANN202 (tiny CLI factory)
 
 def cmd_compare(args: argparse.Namespace) -> int:
     suite = load_suite(args.suite)
+    reason = unapproved_reason(suite, args.suite)
+    if reason:
+        print(f"error: {reason}", file=sys.stderr)
+        return EXIT_ERROR
     judge = _judge_for(args)
     baseline = parse_provider(args.baseline)
     candidate = parse_provider(args.candidate)

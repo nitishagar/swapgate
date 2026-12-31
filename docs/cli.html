@@ -64,8 +64,9 @@ swapgate build-evals --out suite.json --approve</pre>
   [--judge deterministic|typed|llm] [--judge-fixtures FILE]
   [--fail-under F] [--max-regression G] [--out receipt.json] [--report report.md]
   [--key KEYFILE | --sign]</pre>
-  <p>Replays the suite on both providers and gates on the regression rule. Exit
-  <code>0</code> passes, <code>2</code> fails, <code>1</code> is a usage error.
+  <p>Replays the suite on both providers and gates on the regression rule.
+  Pending or unapproved suites are refused with exit <code>1</code>. Exit
+  <code>0</code> passes, <code>2</code> fails, <code>1</code> is a usage/approval error.
   <code>--key</code> signs with a key file (created if missing); <code>--sign</code> uses
   the default key. <code>--report</code> writes Markdown (<code>.md</code>) or HTML.</p>
 

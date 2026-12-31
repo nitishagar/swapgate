@@ -1,19 +1,22 @@
 """G0: MCP server protocol tests."""
 
 import json
+import os
 
 from swapgate import __version__
 from swapgate.evals import EvalCase, EvalSuite, save_suite
 from swapgate.mcp_server import SERVER_VERSION, handle_request
 
 
-def _suite_file(tmp_path) -> str:
+def _suite_file(tmp_path, approved: bool = True) -> str:
     suite = EvalSuite(name="mcp-demo", cases=[
         EvalCase(id="m1",
                  input=[{"role": "user", "content": "Summarise the refund policy"}],
                  rubric=[{"type": "contains", "values": ["refund", "policy"]}],
                  tags=["smoke"]),
     ])
+    if approved:
+        suite.metadata["approved"] = {"by": "test-fixture (not human-reviewed)", "at": "2026-12-31T00:00:00+00:00"}
     path = str(tmp_path / "suite.json")
     save_suite(suite, path)
     return path
@@ -73,3 +76,32 @@ def test_unknown_tool_and_method():
 def test_notifications_get_no_response():
     assert handle_request({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
     assert handle_request({"method": "tools/list"}) is None
+
+
+def test_compare_models_refuses_unapproved_suite(tmp_path):
+    path = _suite_file(tmp_path, approved=False)
+    resp = handle_request({"jsonrpc": "2.0", "id": 8, "method": "tools/call",
+                           "params": {"name": "compare_models",
+                                      "arguments": {"suite": path}}})
+    assert "error" in resp
+    assert "approv" in resp["error"]["message"].lower()
+
+
+def test_compare_models_refuses_pending_path(tmp_path):
+    approved = _suite_file(tmp_path)
+    pending = os.path.join(str(tmp_path), "suite.pending.json")
+    os.replace(approved, pending)
+    resp = handle_request({"jsonrpc": "2.0", "id": 9, "method": "tools/call",
+                           "params": {"name": "compare_models",
+                                      "arguments": {"suite": pending}}})
+    assert "error" in resp
+    assert "approv" in resp["error"]["message"].lower()
+
+
+def test_list_evals_still_lists_unapproved_suite(tmp_path):
+    path = _suite_file(tmp_path, approved=False)
+    resp = handle_request({"jsonrpc": "2.0", "id": 10, "method": "tools/call",
+                           "params": {"name": "list_evals",
+                                      "arguments": {"suite": path}}})
+    payload = json.loads(resp["result"]["content"][0]["text"])
+    assert payload["cases"] == [{"id": "m1", "tags": ["smoke"]}]

@@ -5,6 +5,33 @@ SemVer. Release tagging is the maintainer's call.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-31
+
+### Fixed
+
+- `capture` now redacts strings inside `TraceEvent.tool_calls` (including
+  sec-MCP tool arguments) and `metadata`, in addition to `messages` and
+  `output`, so tool arguments no longer bypass `--redact`.
+- `swapgate compare` and the MCP `compare_models` tool now refuse pending
+  (`*.pending.json`) and unapproved suites (exit 1 / JSON-RPC error), matching
+  the documented human-approval gate already enforced by `run-scheduled`.
+- The OpenAI-compatible provider omits the `Authorization` header when no API
+  key is set, so keyless local endpoints (Ollama/vLLM) get no empty bearer
+  token.
+
+### Changed
+
+- Version bumped to 0.3.1 (package, MCP manifest, npm SDK, Action pin, demo).
+- The full SwapGate 1.0 funding plan moved to `docs/funding-plan.md`;
+  `funding.json` now carries a <=500-character summary, a `milestones` list,
+  and the validator-valid `inactive` plan status.
+- Clarified example provenance: the `examples/ollama-swap/` suite and checks
+  are synthetic, AI-written, not reviewed by a person; the checked-in
+  `examples/sarvam-swap/suite.json` carries an
+  `example-fixture (not human-reviewed)` approval marker with a real date.
+  `examples/swap-reports/` wording now says the fixture was approved via the
+  CLI example flow, not by a human.
+
 ## [0.3.0] - 2026-12-31
 
 ### Added
@@ -19,8 +46,9 @@ SemVer. Release tagging is the maintainer's call.
   section against promptfoo/DeepEval/Inspect AI/Langfuse with links, and a
   contributor guide plus issue/PR templates and Contributor Covenant.
 - Real local-model example in `examples/ollama-swap/` (Ollama
-  `qwen2.5:1.5b` vs `llama3.2:1b`, synthetic English/Hindi/Hinglish suite,
-  receipt and report) with commands, hardware, date and limitations.
+  `qwen2.5:1.5b` vs `llama3.2:1b`, English/Hindi/Hinglish suite that is
+  synthetic, AI-written, not reviewed by a person; receipt and report) with
+  commands, hardware, date and limitations.
 - `ruff check .` gate in local/CI docs (dev dependency only; core stays
   stdlib-only, now enforced for all non-stdlib absolute imports by
   `tests/test_diet.py`).

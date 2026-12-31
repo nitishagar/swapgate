@@ -26,7 +26,7 @@ PROLOGUE = """\
 
 Methodology: traces produced by in-process LiteLLM (`mock_response`, telemetry
 off), ingested via `capture --from litellm`, clustered into an eval suite,
-human-approved, then replayed with `compare --baseline mock:parity
+approved with the CLI (example fixture, not human-reviewed), then replayed with `compare --baseline mock:parity
 --candidate mock:seed-3`. Mock providers prove gate mechanics only; this report
 makes no claims about any real model. Reproduce with
 `examples/swap-reports/generate.py`.

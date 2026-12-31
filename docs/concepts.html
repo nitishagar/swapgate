@@ -62,7 +62,8 @@ function toggleTheme() {
   no network. Each cluster yields eval cases with heuristic rubrics
   (<code>contains</code>, <code>regex</code>, length bounds, JSON keys).
   <code>build-evals</code> writes <code>suite.pending.json</code> for human review and
-  <code>--approve</code> finalises it; scheduled runs refuse unapproved suites.
+  <code>--approve</code> finalises it; <code>compare</code>, MCP
+  <code>compare_models</code>, and scheduled runs refuse pending/unapproved suites.
   Synthesised rubrics are a starting draft, never ground truth.</p>
 
   <h2>Judges</h2>
@@ -89,8 +90,9 @@ function toggleTheme() {
   see SECURITY.md.</p>
 
   <h2>MCP server</h2>
-  <p><code>swapgate serve-mcp</code> exposes <code>compare_models</code> and
-  <code>list_evals</code> over stdio JSON-RPC, so coding agents can run the gate themselves.</p>
+  <p><code>swapgate serve-mcp</code> exposes <code>compare_models</code> (which
+  refuses pending/unapproved suites) and <code>list_evals</code> over stdio
+  JSON-RPC, so coding agents can run the gate themselves.</p>
 </main>
 <footer class="site">
   SwapGate is Apache-2.0 open source.

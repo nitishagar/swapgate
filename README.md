@@ -17,7 +17,7 @@ traces → capture → build-evals → compare → swap receipt (pass/fail)
 
 - **Capture** real traffic: LiteLLM callbacks, OpenTelemetry GenAI spans, sec-MCP logs.
 - **Redact** before storage by default: deterministic pseudonymisation, profiles for generic and DPDP-aware Indian PII.
-- **Build evals** by clustering traces; `--approve` finalises the pending suite (scheduled runs refuse unapproved suites).
+- **Build evals** by clustering traces; `--approve` finalises the pending suite (`compare`, MCP `compare_models`, and scheduled runs refuse pending/unapproved suites).
 - **Compare** baseline vs candidate with deterministic, LLM (recorded-fixture), or typed-decision judges.
 - **Ship the receipt**: swap receipt (sign with `--sign`/`--key`) + Markdown/HTML
   report; the GitHub Action fails the PR on regression.
@@ -170,7 +170,8 @@ GitHub Pages site · `examples/ollama-swap/` real local-model comparison ·
   (recorded prompts/verdicts); there is no live judge flag.
 - Mock providers prove gate mechanics, not model quality. See
   `examples/ollama-swap/` for one small real local comparison with stated
-  limitations.
+  limitations; its synthetic suite and judge checks are AI-written and not
+  reviewed by a person.
 - HMAC receipts are tamper-evident, not third-party-verifiable (Ed25519 is the
   documented upgrade path).
 

@@ -99,3 +99,43 @@ def test_homepage_demo_and_font_assets_exist():
     with open(os.path.join(DOCS, "style.css"), encoding="utf-8") as fh:
         css = fh.read()
     assert "fonts/ibm-plex-sans-400.woff2" in css
+
+
+def test_funding_manifest_valid_shape_and_plan_doc():
+    import json
+
+    with open(os.path.join(ROOT, "funding.json"), encoding="utf-8") as fh:
+        data = json.load(fh)
+    plan = data["funding"]["plans"][0]
+    assert plan["status"] == "inactive"
+    assert len(plan["description"]) <= 500
+    assert "docs/funding-plan.md" in plan["description"]
+    assert "FOSS United" not in plan["name"]
+    assert "FOSS United" not in plan["description"]
+    assert isinstance(plan.get("milestones"), list) and plan["milestones"]
+    plan_doc = os.path.join(DOCS, "funding-plan.md")
+    assert os.path.exists(plan_doc)
+    with open(plan_doc, encoding="utf-8") as fh:
+        text = fh.read()
+    assert "SwapGate 1.0 funding plan" in text
+    assert "FOSS United" not in text
+
+
+def test_example_provenance_labels_are_honest():
+    import json
+
+    with open(os.path.join(ROOT, "examples", "ollama-swap", "suite.json"),
+              encoding="utf-8") as fh:
+        ollama = json.load(fh)
+    assert ollama["metadata"]["approved"]["by"] == (
+        "synthetic, AI-written, not reviewed by a person"
+    )
+    with open(os.path.join(ROOT, "examples", "sarvam-swap", "suite.json"),
+              encoding="utf-8") as fh:
+        sarvam = json.load(fh)
+    assert sarvam["metadata"]["approved"]["by"] == "example-fixture (not human-reviewed)"
+    with open(os.path.join(ROOT, "examples", "ollama-swap", "README.md"),
+              encoding="utf-8") as fh:
+        readme = fh.read()
+    assert "hand-authored" not in readme and "hand-written" not in readme
+    assert "synthetic, AI-written, not reviewed by a person" in readme
