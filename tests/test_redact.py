@@ -75,3 +75,33 @@ def test_redact_event_covers_messages_and_output():
     r.redact_event(ev)
     assert "bob@example.com" not in ev.messages[0]["content"]
     assert "bob@example.com" not in ev.output
+
+
+def test_redact_event_covers_tool_args_and_metadata_recursively():
+    r = _redactor("bharat")
+    ev = TraceEvent(
+        trace_id="t", model="m",
+        messages=[{"role": "user", "content": "hello"}],
+        output="ok",
+        tool_calls=[{
+            "tool": "lookup_customer",
+            "args": {
+                "email": "priya@example.com",
+                "pan": "ABCDE1234F",
+                "nested": {"upi": "priya@okhdfc", "count": 3},
+                "list": ["contact +91 98765 43210", 5],
+            },
+            "policy_decision": {"action": "allow", "probability": 0.9},
+        }],
+        metadata={"session": "priya@example.com", "source": "sec-mcp", "n": 1},
+    )
+    r.redact_event(ev)
+    import json
+    blob = json.dumps(ev.to_dict())
+    for raw in ("priya@example.com", "ABCDE1234F", "priya@okhdfc", "98765 43210"):
+        assert raw not in blob
+    assert "<EMAIL_" in blob and "<PAN_" in blob and "<UPI_" in blob and "<PHONE_IN_" in blob
+    assert ev.tool_calls[0]["tool"] == "lookup_customer"
+    assert ev.tool_calls[0]["args"]["nested"]["count"] == 3
+    assert ev.tool_calls[0]["args"]["list"][1] == 5
+    assert ev.metadata["source"] == "sec-mcp" and ev.metadata["n"] == 1

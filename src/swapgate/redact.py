@@ -83,10 +83,24 @@ class Redactor:
             text = pattern.sub(lambda m: self.pseudonym(label, m.group(0)), text)
         return text
 
+    def redact_value(self, value):
+        """Recursively pseudonymise string values in dicts/lists/tuples."""
+        if isinstance(value, str):
+            return self.redact_text(value)
+        if isinstance(value, list):
+            return [self.redact_value(v) for v in value]
+        if isinstance(value, tuple):
+            return tuple(self.redact_value(v) for v in value)
+        if isinstance(value, dict):
+            return {k: self.redact_value(v) for k, v in value.items()}
+        return value
+
     def redact_event(self, event: TraceEvent) -> TraceEvent:
         event.messages = [
             {"role": m.get("role", "user"), "content": self.redact_text(m.get("content", ""))}
             for m in event.messages
         ]
         event.output = self.redact_text(event.output)
+        event.tool_calls = [self.redact_value(call) for call in event.tool_calls]
+        event.metadata = {k: self.redact_value(v) for k, v in event.metadata.items()}
         return event

@@ -128,6 +128,16 @@ class ApprovalRequiredError(Exception):
     pass
 
 
+def unapproved_reason(suite: EvalSuite, path: str = "") -> str | None:
+    """Return a refusal reason unless the suite is human-approved and not pending."""
+    label = path or suite.name
+    if path.endswith(".pending.json"):
+        return f"refusing unapproved suite: {label} (run build-evals --approve first)"
+    if not suite.metadata.get("approved"):
+        return f"refusing unapproved suite: {label} (human approval required)"
+    return None
+
+
 def approval_stamp() -> dict[str, str]:
     """Human-approval marker both approval paths stamp onto suites."""
     return {"by": "human",

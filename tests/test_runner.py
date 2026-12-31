@@ -74,3 +74,53 @@ def test_live_openai_compat_endpoint():
 def test_openai_compat_default_timeout_allows_local_models():
     provider = OpenAICompatProvider("http://localhost:11434/v1", "small-model")
     assert provider.timeout_s >= 300
+
+
+def _stub_server(captured: list):
+    import http.server
+    import json
+    import threading
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            length = int(self.headers.get("Content-Length", "0"))
+            self.rfile.read(length)
+            captured.append({k.lower(): v for k, v in self.headers.items()})
+            body = json.dumps({"choices": [{"message": {"content": "ok"}}]}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            return
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, thread
+
+
+def test_openai_compat_omits_authorization_when_key_empty(monkeypatch):
+    captured: list = []
+    server, thread = _stub_server(captured)
+    try:
+        base = f"http://127.0.0.1:{server.server_port}/v1"
+        monkeypatch.delenv("SWAPGATE_API_KEY", raising=False)
+        provider = OpenAICompatProvider(base, "m")
+        assert _run(provider, "hello") == "ok"
+        assert "authorization" not in captured[-1]
+
+        provider_with_key = OpenAICompatProvider(base, "m", api_key="secret-key")
+        assert _run(provider_with_key, "hello") == "ok"
+        assert captured[-1].get("authorization") == "Bearer secret-key"
+
+        monkeypatch.setenv("SWAPGATE_API_KEY", "env-key")
+        provider_from_env = OpenAICompatProvider(base, "m")
+        assert _run(provider_from_env, "hello") == "ok"
+        assert captured[-1].get("authorization") == "Bearer env-key"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)

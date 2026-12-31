@@ -76,11 +76,13 @@ class OpenAICompatProvider:
 
     def _post(self, messages: list[dict[str, str]]) -> str:
         body = json.dumps({"model": self.model, "messages": messages}).encode()
+        headers = {"Content-Type": "application/json"}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
         req = urllib.request.Request(
             f"{self.base_url}/chat/completions",
             data=body,
-            headers={"Content-Type": "application/json",
-                     "Authorization": f"Bearer {self.api_key}"},
+            headers=headers,
         )
         with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
             payload = json.loads(resp.read().decode())

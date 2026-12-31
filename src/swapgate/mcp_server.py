@@ -13,7 +13,7 @@ from typing import Any
 
 from . import __version__
 from .compare import compare
-from .evals import load_suite
+from .evals import load_suite, unapproved_reason
 from .judges.deterministic import DeterministicJudge
 from .judges.typed import TypedJudge
 from .receipt import build_receipt_body, content_hash
@@ -34,6 +34,9 @@ def tool_compare_models(args: dict[str, Any], suite_dir: str = "") -> dict[str, 
     from .runner import parse_provider
 
     suite = load_suite(args["suite"])
+    reason = unapproved_reason(suite, args["suite"])
+    if reason:
+        raise ValueError(reason)
     result = compare(
         suite,
         parse_provider(args.get("baseline", "mock:parity")),

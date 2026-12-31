@@ -273,3 +273,59 @@ def test_provider_network_error_is_clean_exit_1(tmp_path, capsys):
     err = capsys.readouterr().err
     assert "error:" in err
     assert "Traceback" not in err
+
+
+def test_capture_secmcp_redacts_tool_args(tmp_path):
+    src = str(tmp_path / "sec.jsonl")
+    line = {
+        "v": 1, "id": "sec-1", "ts": "2026-12-31T00:00:00Z", "session": "s1",
+        "tool": "lookup_customer",
+        "args": {"email": "priya@example.com", "pan": "ABCDE1234F",
+                 "upi": "priya@okhdfc"},
+        "result": "found",
+        "policy_decision": {"action": "allow", "probability": 0.9},
+        "latency_ms": 3,
+        "llm": {"model": "m", "messages": [{"role": "user", "content": "hello"}],
+                "output": "ok"},
+    }
+    with open(src, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(line) + "\n")
+    out = str(tmp_path / "events.jsonl")
+    assert main(["capture", "--from", "secmcp", "--in", src,
+                 "--out", out, "--redact", "bharat"]) == EXIT_OK
+    with open(out, encoding="utf-8") as fh:
+        blob = fh.read()
+    for raw in ("priya@example.com", "ABCDE1234F", "priya@okhdfc"):
+        assert raw not in blob
+    assert "<EMAIL_" in blob and "<PAN_" in blob and "<UPI_" in blob
+
+
+def test_compare_refuses_pending_suite(tmp_path, capsys):
+    _capture(tmp_path)
+    suite = str(tmp_path / "suite.json")
+    assert main(["build-evals", "--in", str(tmp_path / "events.jsonl"),
+                 "--out", suite, "--name", "pending"]) == EXIT_OK
+    pending = str(tmp_path / "suite.pending.json")
+    assert os.path.exists(pending)
+    receipt = str(tmp_path / "receipt.json")
+    code = main(["compare", "--suite", pending, "--baseline", "mock:parity",
+                 "--candidate", "mock:parity", "--out", receipt])
+    assert code == EXIT_ERROR
+    assert not os.path.exists(receipt)
+    assert "approv" in capsys.readouterr().err.lower()
+
+
+def test_compare_refuses_unapproved_suite(tmp_path, capsys):
+    from swapgate.evals import EvalCase, EvalSuite, save_suite
+
+    suite = str(tmp_path / "unapproved.json")
+    save_suite(EvalSuite(name="draft", cases=[
+        EvalCase(id="c1", input=[{"role": "user", "content": "hi"}],
+                 rubric=[{"type": "min_length", "value": 1}]),
+    ]), suite)
+    receipt = str(tmp_path / "receipt.json")
+    code = main(["compare", "--suite", suite, "--baseline", "mock:parity",
+                 "--candidate", "mock:parity", "--out", receipt])
+    assert code == EXIT_ERROR
+    assert not os.path.exists(receipt)
+    assert "approv" in capsys.readouterr().err.lower()
