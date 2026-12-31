@@ -7,10 +7,6 @@ import json
 import os
 import sys
 
-EXIT_OK = 0
-EXIT_ERROR = 1
-EXIT_GATE_FAIL = 2
-
 from . import __version__
 from .compare import compare
 from .evals import (
@@ -31,13 +27,24 @@ from .receipt import (
     sign_receipt,
     verify_receipt,
 )
-from .redact import DEFAULT_KEY as REDACT_KEY
-from .redact import Redactor
+from .redact import Redactor, resolve_key
 from .report import to_html, to_markdown
 from .runner import parse_provider
 from .traces import TraceEvent, read_jsonl, read_jsonl_tolerant, write_jsonl
 
+EXIT_OK = 0
+EXIT_ERROR = 1
+EXIT_GATE_FAIL = 2
+
 PARSERS = {"litellm": parse_litellm, "otel": parse_otel_span, "secmcp": parse_secmcp}
+
+
+class _Parser(argparse.ArgumentParser):
+    """CLI usage errors exit 1, keeping 2 for gate failures."""
+
+    def error(self, message: str) -> None:
+        self.print_usage(sys.stderr)
+        self.exit(EXIT_ERROR, f"{self.prog}: error: {message}\n")
 
 
 def cmd_capture(args: argparse.Namespace) -> int:
@@ -51,8 +58,15 @@ def cmd_capture(args: argparse.Namespace) -> int:
             skipped += 1
         else:
             events.append(event)
-    if args.redact:
-        redactor = Redactor(profile=args.redact, key=REDACT_KEY)
+    if args.redact == "none":
+        print("warning: --redact none stores raw traces (unredacted PII)", file=sys.stderr)
+    else:
+        try:
+            key = resolve_key(args.redact_key_env)
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return EXIT_ERROR
+        redactor = Redactor(profile=args.redact, key=key)
         events = [redactor.redact_event(e) for e in events]
     write_jsonl(args.output, [e.to_dict() for e in events])
     print(f"captured {len(events)} events -> {args.output} (skipped {skipped} unparsable)")
@@ -188,7 +202,7 @@ def cmd_run_scheduled(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     from .schedule import DEFAULT_SCHEDULES_PATH
 
-    parser = argparse.ArgumentParser(prog="swapgate", description="Model-swap eval gate.")
+    parser = _Parser(prog="swapgate", description="Model-swap eval gate.")
     parser.add_argument("--version", action="version", version=f"swapgate {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -196,7 +210,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--from", dest="source", choices=["litellm", "otel", "secmcp"], required=True)
     p.add_argument("--in", dest="input", required=True)
     p.add_argument("--out", dest="output", required=True)
-    p.add_argument("--redact", choices=["default", "bharat", "dpdp-strict"], default="")
+    p.add_argument("--redact", choices=["default", "bharat", "dpdp-strict", "none"],
+                   default="default",
+                   help="redaction profile (default: default; 'none' stores raw traces)")
+    p.add_argument("--redact-key-env", default="",
+                   help="read the redaction key from this env var "
+                        "(else SWAPGATE_REDACT_KEY, else ~/.swapgate/redact.key)")
     p.set_defaults(func=cmd_capture)
 
     p = sub.add_parser("build-evals", help="cluster events into an eval suite (approval-gated)")
@@ -267,6 +286,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: file not found: {exc.filename}", file=sys.stderr)
         return EXIT_ERROR
     except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_ERROR
+    except OSError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_ERROR
 

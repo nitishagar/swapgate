@@ -3,6 +3,7 @@
 import os
 
 from conftest import FIXTURES
+
 from swapgate.ingest import parse_litellm, parse_otel_span, parse_secmcp
 from swapgate.traces import read_jsonl
 

@@ -9,12 +9,11 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import os
 import re
 from dataclasses import dataclass
 
 from .traces import TraceEvent
-
-DEFAULT_KEY = b"swapgate-local-pseudonym-key-v1"
 
 _PATTERNS: dict[str, list[str]] = {
     "EMAIL": [r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"],
@@ -34,14 +33,41 @@ PROFILES: dict[str, list[str]] = {
 }
 
 
+def default_key_path() -> str:
+    """Per-user redaction key file (created once, owner-only)."""
+    return os.path.join(os.path.expanduser("~"), ".swapgate", "redact.key")
+
+
+def resolve_key(key_env: str = "") -> bytes:
+    """Resolve the redaction key: explicit env name, SWAPGATE_REDACT_KEY, key file.
+
+    A named env var that is unset or empty raises ValueError (never falls back).
+    The default key file is created once with mode 0600 and is never printed.
+    """
+    if key_env:
+        value = os.environ.get(key_env, "")
+        if not value:
+            raise ValueError(f"redact key env var {key_env} is unset or empty")
+        return value.encode("utf-8")
+    value = os.environ.get("SWAPGATE_REDACT_KEY", "")
+    if value:
+        return value.encode("utf-8")
+    # Local import keeps redact importable without receipt at module load.
+    from .receipt import load_or_create_key
+
+    return load_or_create_key(default_key_path())
+
+
 @dataclass
 class Redactor:
     profile: str = "default"
-    key: bytes = DEFAULT_KEY
+    key: bytes | None = None
 
     def __post_init__(self) -> None:
         if self.profile not in PROFILES:
             raise ValueError(f"unknown redact profile: {self.profile}")
+        if not self.key:
+            raise ValueError("Redactor requires an explicit key (use resolve_key() in the CLI)")
         self._compiled = [
             (label, re.compile(pattern))
             for label in PROFILES[self.profile]

@@ -18,6 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -e '.[dev]'
+      - run: ruff check .
       - run: python -m pytest -q
       - run: swapgate manifest --check
 
@@ -50,6 +51,40 @@ jobs:
       - run: pip install -e '.[dev,e2e]'
       - run: python -m pytest -q tests/e2e
 
+  wheel-demo:
+    name: Wheel demo (README, clean venv)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install build
+      - run: python -m build --wheel
+      - name: Run README 60-second demo from built wheel outside the repo
+        run: |
+          python -m venv /tmp/sg-demo-venv
+          /tmp/sg-demo-venv/bin/pip install dist/*.whl
+          cd /tmp
+          rm -rf /tmp/swapgate-demo
+          mkdir -p /tmp/swapgate-demo
+          cat > /tmp/swapgate-demo/traces.jsonl <<'DEMO'
+          {"id":"demo-1","model":"demo-model","messages":[{"role":"user","content":"refund policy for delayed flights"}],"response":{"choices":[{"message":{"content":"Refunds for delayed flights are processed within 7 days."}}]}}
+          DEMO
+          SG=/tmp/sg-demo-venv/bin/swapgate
+          "$SG" capture --from litellm --in /tmp/swapgate-demo/traces.jsonl --out /tmp/swapgate-demo/events.jsonl
+          "$SG" build-evals --in /tmp/swapgate-demo/events.jsonl --out /tmp/swapgate-demo/suite.json --name demo
+          "$SG" build-evals --out /tmp/swapgate-demo/suite.json --approve
+          set +e
+          "$SG" compare --suite /tmp/swapgate-demo/suite.json --baseline mock:parity --candidate mock:regress --fail-under 0.5 --out /tmp/swapgate-demo/receipt.json --report /tmp/swapgate-demo/report.md --key /tmp/swapgate-demo/demo.key
+          REGRESS_RC=$?
+          "$SG" compare --suite /tmp/swapgate-demo/suite.json --baseline mock:parity --candidate mock:parity --fail-under 0.5 --out /tmp/swapgate-demo/receipt-parity.json
+          PARITY_RC=$?
+          set -e
+          test "$REGRESS_RC" -eq 2
+          test "$PARITY_RC" -eq 0
+          "$SG" verify --receipt /tmp/swapgate-demo/receipt.json --key /tmp/swapgate-demo/demo.key
+
   packaging:
     name: sdist install check
     runs-on: ubuntu-latest
@@ -77,7 +112,9 @@ jobs:
           swapgate build-evals --in /tmp/ev.jsonl --out /tmp/selftest.json --name selftest
           swapgate build-evals --out /tmp/selftest.json --approve
           cp /tmp/selftest.json ./selftest-suite.json
-      - uses: ./action
+      - uses: ./
+        env:
+          SWAPGATE_ACTION_PACKAGE: ${{ github.workspace }}
         with:
           suite: selftest-suite.json
           baseline: mock:parity
@@ -96,8 +133,10 @@ jobs:
           swapgate build-evals --out /tmp/selftest.json --approve
           cp /tmp/selftest.json ./selftest-suite.json
       - id: gate
-        uses: ./action
+        uses: ./
         continue-on-error: true
+        env:
+          SWAPGATE_ACTION_PACKAGE: ${{ github.workspace }}
         with:
           suite: selftest-suite.json
           baseline: mock:parity

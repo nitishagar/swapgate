@@ -17,4 +17,4 @@ Suite `indic-support` v0.1.0 — 4 cases, judge `deterministic`.
 | `indic-support-c02-0003` | pass | pass | no |
 | `indic-support-c03-0001` | pass | pass | no |
 
-_Verify: `swapgate verify --receipt receipt.json` (none)_
+_Unsigned receipt; no signature to verify._

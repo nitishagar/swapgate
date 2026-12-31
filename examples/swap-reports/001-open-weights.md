@@ -39,4 +39,4 @@ Suite `report-001` v0.1.0 — 5 cases, judge `deterministic`.
 | `report-001-c03-0004` | fail | fail | no |
 | `report-001-c04-0001` | pass | pass | no |
 
-_Verify: `swapgate verify --receipt receipt.json` (none)_
+_Unsigned receipt; no signature to verify._

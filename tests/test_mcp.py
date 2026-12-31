@@ -2,8 +2,9 @@
 
 import json
 
+from swapgate import __version__
 from swapgate.evals import EvalCase, EvalSuite, save_suite
-from swapgate.mcp_server import handle_request
+from swapgate.mcp_server import SERVER_VERSION, handle_request
 
 
 def _suite_file(tmp_path) -> str:
@@ -21,6 +22,7 @@ def _suite_file(tmp_path) -> str:
 def test_initialize():
     resp = handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
     assert resp["result"]["serverInfo"]["name"] == "swapgate"
+    assert resp["result"]["serverInfo"]["version"] == SERVER_VERSION == __version__
     assert "tools" in resp["result"]["capabilities"]
 
 

@@ -5,9 +5,22 @@ import pytest
 from swapgate.redact import Redactor
 from swapgate.traces import TraceEvent
 
+KEY = b"test-redact-key"
+
+
+def _redactor(profile: str = "default", key: bytes = KEY) -> Redactor:
+    return Redactor(profile, key=key)
+
+
+def test_redactor_requires_explicit_key():
+    with pytest.raises(ValueError):
+        Redactor("default")
+    with pytest.raises(ValueError):
+        Redactor("default", key=b"")
+
 
 def test_default_profile_redacts_email_and_key():
-    r = Redactor("default")
+    r = _redactor()
     out = r.redact_text("mail bob@example.com key sk-abcdef123456 done")
     assert "bob@example.com" not in out
     assert "sk-abcdef123456" not in out
@@ -16,7 +29,7 @@ def test_default_profile_redacts_email_and_key():
 
 
 def test_bharat_profile_redacts_pan_upi_phone():
-    r = Redactor("bharat")
+    r = _redactor("bharat")
     out = r.redact_text("PAN ABCDE1234F UPI priya@okhdfc phone +91 98765 43210")
     assert "ABCDE1234F" not in out
     assert "priya@okhdfc" not in out
@@ -25,19 +38,19 @@ def test_bharat_profile_redacts_pan_upi_phone():
 
 
 def test_dpdp_strict_redacts_aadhaar():
-    r = Redactor("dpdp-strict")
+    r = _redactor("dpdp-strict")
     out = r.redact_text("Aadhaar 1234 5678 9012")
     assert "1234 5678 9012" not in out
     assert "<AADHAAR_" in out
 
 
 def test_default_profile_leaves_bharat_ids():
-    r = Redactor("default")
+    r = _redactor()
     assert "ABCDE1234F" in r.redact_text("PAN ABCDE1234F")
 
 
 def test_pseudonyms_are_deterministic():
-    r = Redactor("bharat")
+    r = _redactor("bharat")
     assert r.redact_text("a@b.co") == r.redact_text("a@b.co")
 
 
@@ -49,11 +62,11 @@ def test_pseudonyms_differ_by_key():
 
 def test_unknown_profile_rejected():
     with pytest.raises(ValueError):
-        Redactor("nsa")
+        _redactor("nsa")
 
 
 def test_redact_event_covers_messages_and_output():
-    r = Redactor("default")
+    r = _redactor()
     ev = TraceEvent(
         trace_id="t", model="m",
         messages=[{"role": "user", "content": "hi bob@example.com"}],

@@ -11,6 +11,7 @@ import json
 import sys
 from typing import Any
 
+from . import __version__
 from .compare import compare
 from .evals import load_suite
 from .judges.deterministic import DeterministicJudge
@@ -18,7 +19,7 @@ from .judges.typed import TypedJudge
 from .receipt import build_receipt_body, content_hash
 
 SERVER_NAME = "swapgate"
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = __version__
 
 
 def _judge(name: str) -> Any:

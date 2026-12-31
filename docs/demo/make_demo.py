@@ -4,7 +4,7 @@ Frames are rendered with Pillow (no display server needed). The verdict line
 is the literal output of:
   swapgate compare --suite examples/sarvam-swap/suite.json \
     --baseline mock:parity --candidate mock:regress --fail-under 0.5
-which currently prints `baseline 0.5 candidate 0.0 gap 0.5 -> FAIL`.
+which prints `baseline 0.5 candidate 0.0 gap 0.5 -> FAIL` (exit 2).
 Re-run this script if the CLI output format changes.
 """
 
@@ -44,8 +44,8 @@ FONT = _font()
 PROMPT_W = int(FONT.getlength("$ "))
 
 CMD1 = "pip install swapgate"
-OUT1 = "Successfully installed swapgate-0.2.2"
-CMD2A = "swapgate compare --suite sarvam.json \\"
+OUT1 = "Successfully installed swapgate-0.3.0"
+CMD2A = "swapgate compare --suite examples/sarvam-swap/suite.json \\"
 CMD2B = "  --baseline mock:parity --candidate mock:regress \\"
 CMD2C = "  --fail-under 0.5"
 VERDICT = "baseline 0.5 candidate 0.0 gap 0.5 -> FAIL"

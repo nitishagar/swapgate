@@ -69,3 +69,8 @@ def test_live_openai_compat_endpoint():
         pytest.skip("SWAPGATE_BASE_URL/SWAPGATE_MODEL not set")
     out = _run(OpenAICompatProvider(base, model), "Reply with exactly: alive")
     assert out.strip()
+
+
+def test_openai_compat_default_timeout_allows_local_models():
+    provider = OpenAICompatProvider("http://localhost:11434/v1", "small-model")
+    assert provider.timeout_s >= 300

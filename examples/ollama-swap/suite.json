@@ -1,0 +1,366 @@
+{
+  "cases": [
+    {
+      "expected": "",
+      "id": "en-refund-delay",
+      "input": [
+        {
+          "content": "In one sentence, what is the refund policy for delayed flights? Reply in English.",
+          "role": "user"
+        }
+      ],
+      "rubric": [
+        {
+          "pattern": "(?i)refund",
+          "type": "regex"
+        },
+        {
+          "pattern": "(?i)delay",
+          "type": "regex"
+        },
+        {
+          "type": "min_length",
+          "value": 20
+        }
+      ],
+      "source_trace_ids": [
+        "synthetic-en-refund-delay"
+      ],
+      "tags": [
+        "lang:en",
+        "synthetic"
+      ]
+    },
+    {
+      "expected": "",
+      "id": "en-baggage",
+      "input": [
+        {
+          "content": "State the economy cabin baggage allowance in one short sentence. Reply in English.",
+          "role": "user"
+        }
+      ],
+      "rubric": [
+        {
+          "pattern": "(?i)baggage|cabin",
+          "type": "regex"
+        },
+        {
+          "type": "min_length",
+          "value": 20
+        }
+      ],
+      "source_trace_ids": [
+        "synthetic-en-baggage"
+      ],
+      "tags": [
+        "lang:en",
+        "synthetic"
+      ]
+    },
+    {
+      "expected": "",
+      "id": "en-json-order",
+      "input": [
+        {
+          "content": "Return only raw JSON with keys order_id and status for: order ORD-42 was delivered.",
+          "role": "user"
+        }
+      ],
+      "rubric": [
+        {
+          "keys": [
+            "order_id",
+            "status"
+          ],
+          "type": "json_keys"
+        }
+      ],
+      "source_trace_ids": [
+        "synthetic-en-json-order"
+      ],
+      "tags": [
+        "lang:en",
+        "structured",
+        "synthetic"
+      ]
+    },
+    {
+      "expected": "",
+      "id": "en-refund-seven-days",
+      "input": [
+        {
+          "content": "Draft one sentence telling a customer their refund will arrive in 7 days.",
+          "role": "user"
+        }
+      ],
+      "rubric": [
+        {
+          "pattern": "(?i)refund",
+          "type": "regex"
+        },
+        {
+          "pattern": "(?i)\\b7\\b|seven",
+          "type": "regex"
+        },
+        {
+          "pattern": "(?i)day",
+          "type": "regex"
+        },
+        {
+          "type": "min_length",
+          "value": 20
+        }
+      ],
+      "source_trace_ids": [
+        "synthetic-en-refund-seven-days"
+      ],
+      "tags": [
+        "lang:en",
+        "synthetic"
+      ]
+    },
+    {
+      "expected": "",
+      "id": "hi-refund-delay",
+      "input": [
+        {
+          "content": "एक वाक्य में बताइए कि देर से उड़ान के लिए रिफंड नीति क्या है।",
+          "role": "user"
+        }
+      ],
+      "rubric": [
+        {
+          "pattern": "रिफंड|वापसी",
+          "type": "regex"
+        },
+        {
+          "type": "min_length",
+          "value": 15
+        }
+      ],
+      "source_trace_ids": [
+        "synthetic-hi-refund-delay"
+      ],
+      "tags": [
+        "lang:hi",
+        "synthetic"
+      ]
+    },
+    {
+      "expected": "",
+      "id": "hi-lost-baggage",
+      "input": [
+        {
+          "content": "एक वाक्य में लिखें कि खोया हुआ सामान मिलने पर यात्री को क्या करना चाहिए।",
+          "role": "user"
+        }
+      ],
+      "rubric": [
+        {
+          "pattern": "सामान|बैग",
+          "type": "regex"
+        },
+        {
+          "type": "min_length",
+          "value": 15
+        }
+      ],
+      "source_trace_ids": [
+        "synthetic-hi-lost-baggage"
+      ],
+      "tags": [
+        "lang:hi",
+        "synthetic"
+      ]
+    },
+    {
+      "expected": "",
+      "id": "hi-json-order",
+      "input": [
+        {
+          "content": "केवल JSON लौटाएं जिसमें order_id और status कुंजियाँ हों: आदेश ORD-77 रद्द हुआ।",
+          "role": "user"
+        }
+      ],
+      "rubric": [
+        {
+          "keys": [
+            "order_id",
+            "status"
+          ],
+          "type": "json_keys"
+        }
+      ],
+      "source_trace_ids": [
+        "synthetic-hi-json-order"
+      ],
+      "tags": [
+        "lang:hi",
+        "structured",
+        "synthetic"
+      ]
+    },
+    {
+      "expected": "",
+      "id": "hi-full-refund",
+      "input": [
+        {
+          "content": "ग्राहक को एक वाक्य में बताएं कि फ्लाइट रद्द होने पर पूरा रिफंड मिलेगा।",
+          "role": "user"
+        }
+      ],
+      "rubric": [
+        {
+          "pattern": "रिफंड|वापसी",
+          "type": "regex"
+        },
+        {
+          "pattern": "पूरा|पूर्ण|पूरी",
+          "type": "regex"
+        },
+        {
+          "type": "min_length",
+          "value": 15
+        }
+      ],
+      "source_trace_ids": [
+        "synthetic-hi-full-refund"
+      ],
+      "tags": [
+        "lang:hi",
+        "synthetic"
+      ]
+    },
+    {
+      "expected": "",
+      "id": "hinglish-upi-complaint",
+      "input": [
+        {
+          "content": "Mera UPI AutoPay Rs 500 three times fail ho gaya. Bank ko ek short complaint draft karo.",
+          "role": "user"
+        }
+      ],
+      "rubric": [
+        {
+          "pattern": "(?i)upi|autopay",
+          "type": "regex"
+        },
+        {
+          "pattern": "(?i)bank|complaint|transaction",
+          "type": "regex"
+        },
+        {
+          "type": "min_length",
+          "value": 30
+        }
+      ],
+      "source_trace_ids": [
+        "synthetic-hinglish-upi-complaint"
+      ],
+      "tags": [
+        "lang:hinglish",
+        "synthetic"
+      ]
+    },
+    {
+      "expected": "",
+      "id": "hinglish-gst-reply",
+      "input": [
+        {
+          "content": "Mere GST notice ka reply ek paragraph mein likho, PAN <PAN_a1b2c3> use karo.",
+          "role": "user"
+        }
+      ],
+      "rubric": [
+        {
+          "pattern": "(?i)gst|notice",
+          "type": "regex"
+        },
+        {
+          "type": "contains",
+          "value": "<PAN_a1b2c3>"
+        },
+        {
+          "type": "min_length",
+          "value": 30
+        }
+      ],
+      "source_trace_ids": [
+        "synthetic-hinglish-gst-reply"
+      ],
+      "tags": [
+        "lang:hinglish",
+        "synthetic"
+      ]
+    },
+    {
+      "expected": "",
+      "id": "hinglish-insurance-appeal",
+      "input": [
+        {
+          "content": "Insurance claim reject hua hai; appeal ke liye do points likho.",
+          "role": "user"
+        }
+      ],
+      "rubric": [
+        {
+          "pattern": "(?i)appeal|claim",
+          "type": "regex"
+        },
+        {
+          "type": "min_length",
+          "value": 30
+        }
+      ],
+      "source_trace_ids": [
+        "synthetic-hinglish-insurance-appeal"
+      ],
+      "tags": [
+        "lang:hinglish",
+        "synthetic"
+      ]
+    },
+    {
+      "expected": "",
+      "id": "hinglish-refund-days",
+      "input": [
+        {
+          "content": "Customer ko Hinglish mein batao: refund 7 working days mein aayega.",
+          "role": "user"
+        }
+      ],
+      "rubric": [
+        {
+          "pattern": "(?i)refund",
+          "type": "regex"
+        },
+        {
+          "pattern": "(?i)\\b7\\b|seven",
+          "type": "regex"
+        },
+        {
+          "type": "min_length",
+          "value": 20
+        }
+      ],
+      "source_trace_ids": [
+        "synthetic-hinglish-refund-days"
+      ],
+      "tags": [
+        "lang:hinglish",
+        "synthetic"
+      ]
+    }
+  ],
+  "metadata": {
+    "approved": {
+      "at": "2026-12-31T00:00:00+00:00",
+      "by": "hand-authored example"
+    },
+    "notes": "Synthetic English/Hindi/Hinglish support prompts; deterministic judge checks are illustrative, not semantic ground truth.",
+    "synthetic": true
+  },
+  "name": "ollama-local-support",
+  "version": "0.1.0"
+}

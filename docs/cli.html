@@ -38,16 +38,26 @@ function toggleTheme() {
   <h1>CLI reference</h1>
 
   <h2>capture</h2>
-  <pre>swapgate capture --from litellm|otel|secmcp --in traces.jsonl --out events.jsonl [--redact profile]</pre>
-  <p>Ingests raw traces into canonical events. <code>--redact</code> takes
-  <code>default</code>, <code>bharat</code>, or <code>dpdp-strict</code>. Corrupt lines are
-  counted and skipped, never fatal.</p>
+  <pre>swapgate capture --from litellm|otel|secmcp --in traces.jsonl --out events.jsonl
+  [--redact default|bharat|dpdp-strict|none] [--redact-key-env ENV]</pre>
+  <p>Ingests raw traces into canonical events. Redaction is <strong>on by default</strong>
+  (<code>default</code>); <code>--redact none</code> stores raw traces and prints a stderr
+  warning. Corrupt lines are counted and skipped, never fatal.</p>
+  <p>The redaction key is resolved from <code>--redact-key-env ENV</code>, then
+  <code>SWAPGATE_REDACT_KEY</code>, then the per-user file
+  <code>~/.swapgate/redact.key</code> (created once with mode 0600). A named env var that
+  is unset or empty is an error (exit 1). Regex profiles miss names and addresses;
+  pseudonyms are deterministic (and 6 hex characters can collide), not anonymous.</p>
 
   <h2>build-evals</h2>
-  <pre>swapgate build-evals --in events.jsonl --out suite.json [--name NAME] [--clusters K] [--bharat-pack]
+  <pre>swapgate build-evals --in events.jsonl --out suite.json [--name NAME] [--clusters K]
+  [--rubrics heuristic|llm] [--rubrics-fixtures FILE] [--bharat-pack]
 swapgate build-evals --out suite.json --approve</pre>
   <p>First run writes <code>suite.pending.json</code> for human review; <code>--approve</code>
-  finalises it. <code>--bharat-pack</code> tags every case and attaches the DPDP note.</p>
+  finalises it. <code>--rubrics llm</code> uses recorded fixtures
+  (<code>--rubrics-fixtures</code>) or a live OpenAI-compatible provider
+  (<code>SWAPGATE_BASE_URL</code>/<code>SWAPGATE_MODEL</code>). <code>--bharat-pack</code>
+  tags every case and attaches the DPDP note.</p>
 
   <h2>compare</h2>
   <pre>swapgate compare --suite suite.json --baseline SPEC --candidate SPEC
@@ -64,6 +74,13 @@ swapgate build-evals --out suite.json --approve</pre>
 swapgate verify --receipt receipt.json --key KEYFILE
 swapgate serve-mcp   # stdio MCP server: compare_models, list_evals</pre>
 
+  <h2>run-scheduled · manifest</h2>
+  <pre>swapgate run-scheduled [--schedules schedules.json] [--history swapgate-runs.db] [--force]
+swapgate manifest [--out mcp.json] [--check]</pre>
+  <p><code>run-scheduled</code> runs due interval entries, refuses unapproved suites, and
+  records runs and failure rows in the SQLite history file. <code>manifest</code> renders
+  the MCP manifest from the server's tool definitions; <code>--check</code> fails on drift.</p>
+
   <h2>Provider specs</h2>
   <table>
     <tr><th>Spec</th><th>Meaning</th></tr>
@@ -78,7 +95,7 @@ swapgate serve-mcp   # stdio MCP server: compare_models, list_evals</pre>
     <tr><th>Code</th><th>Meaning</th></tr>
     <tr><td><code>0</code></td><td>Success / gate passed.</td></tr>
     <tr><td><code>2</code></td><td>Gate failed: regression, floor breach, or invalid receipt.</td></tr>
-    <tr><td><code>1</code></td><td>Usage error: missing file, bad flag, unapproved suite.</td></tr>
+    <tr><td><code>1</code></td><td>Operational or usage error: missing file, bad flag, unapproved suite, missing redact key.</td></tr>
   </table>
 </main>
 <footer class="site">

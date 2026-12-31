@@ -1,12 +1,12 @@
 """G0: Bharat pack tests."""
 
-from swapgate.evals import EvalCase, EvalSuite
 from swapgate.bharat import (
     DPDP_NOTE,
     HINGLISH_TEMPLATES,
     apply_pack,
     free_ai_annex,
 )
+from swapgate.evals import EvalCase, EvalSuite
 from swapgate.receipt import build_receipt_body, sign_receipt
 
 

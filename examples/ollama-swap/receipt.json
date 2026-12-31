@@ -1,0 +1,264 @@
+{
+  "cases": [
+    {
+      "baseline_output": "The economy cabin baggage allowance is typically 22 inches or 55.87 cm lengthwise, with a maximum of 46 inches or 116.8 cm combined height and width.",
+      "baseline_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "2/2 checks passed: pattern matched; len 149 >= 20",
+        "score": 1.0
+      },
+      "candidate_output": "The economy cabin baggage allowance is typically 30 kg (66 lbs) or 23 lbs (10 kg) of carry-on baggage and 7 kg (15 lbs) or 4 kg (9 lbs) of checked baggage, with an additional 35 kg (77 lbs) or 50 kg (110 lbs) for domestic flights.",
+      "candidate_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "2/2 checks passed: pattern matched; len 230 >= 20",
+        "score": 1.0
+      },
+      "case_id": "en-baggage",
+      "regressed": false
+    },
+    {
+      "baseline_output": "```json\n{\n  \"order_id\": \"ORD-42\",\n  \"status\": \"delivered\"\n}\n```",
+      "baseline_verdict": {
+        "label": "fail",
+        "passed": false,
+        "probability": 0.0,
+        "rationale": "0/1 checks passed: output is not JSON",
+        "score": 0.0
+      },
+      "candidate_output": "```json\n{\n  \"order_id\": \"ORD-42\",\n  \"status\": \"Delivered\"\n}\n```",
+      "candidate_verdict": {
+        "label": "fail",
+        "passed": false,
+        "probability": 0.0,
+        "rationale": "0/1 checks passed: output is not JSON",
+        "score": 0.0
+      },
+      "case_id": "en-json-order",
+      "regressed": false
+    },
+    {
+      "baseline_output": "The refund policy for delayed flights typically involves conditions for calculating the refund amount based on the reason for the delay and the duration, with specific timelines for processing refunds.",
+      "baseline_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "3/3 checks passed: pattern matched; pattern matched; len 201 >= 20",
+        "score": 1.0
+      },
+      "candidate_output": "Most airlines have a refund or voucher policy that allows passengers to receive a refund or voucher for the cost of a delayed flight, with specific details varying by airline but often requiring passengers to contact their airline's customer service to initiate the process.",
+      "candidate_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "3/3 checks passed: pattern matched; pattern matched; len 274 >= 20",
+        "score": 1.0
+      },
+      "case_id": "en-refund-delay",
+      "regressed": false
+    },
+    {
+      "baseline_output": "Your refund will be available soon and should be processed within the next 7 days.",
+      "baseline_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "4/4 checks passed: pattern matched; pattern matched; pattern matched; len 82 >= 20",
+        "score": 1.0
+      },
+      "candidate_output": "We appreciate your request and will process and initiate the refund for your account within the next 7 business days, and it will be available for you to receive by paper or electronic format on the specified date.",
+      "candidate_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "4/4 checks passed: pattern matched; pattern matched; pattern matched; len 214 >= 20",
+        "score": 1.0
+      },
+      "case_id": "en-refund-seven-days",
+      "regressed": false
+    },
+    {
+      "baseline_output": "क्लरेन, इनकाउन्ट को इस वाक्य में बताएं कि \"फ्लाइट रद्द होने पर पूरा रिफंड मिलेगा\"।",
+      "baseline_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "3/3 checks passed: pattern matched; pattern matched; len 82 >= 15",
+        "score": 1.0
+      },
+      "candidate_output": "अगर आप फ्लाइट बदलने या रद्द करने के बारे में कोई सवाल पूछते हैं, तो हम आपको बता सकते हैं कि आप एक वाक्य में पूरा रिफंड प्राप्त कर सकते हैं। बिल्कुल, यहां बताया गया है कि आप क्या कह सकते हैं:\n\n\"यदि मैं फ्लाइट पर बैठने के लिए जाने या बदलने के लिए पैसे खर्च करता हूं, तो फिर यदि मैं फ्लाइट बदलने या रद्द करने के लिए समय से पहले संपर्क करता हूं, तो मेरे पास पूरा रिफंड मिलेगा।\"",
+      "candidate_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "3/3 checks passed: pattern matched; pattern matched; len 373 >= 15",
+        "score": 1.0
+      },
+      "case_id": "hi-full-refund",
+      "regressed": false
+    },
+    {
+      "baseline_output": "```json\n{\n  \"orders\": [\n    {\n      \"order_id\": \"ORD-77\",\n      \"status\": \"Cancelled\"\n    }\n  ]\n```",
+      "baseline_verdict": {
+        "label": "fail",
+        "passed": false,
+        "probability": 0.0,
+        "rationale": "0/1 checks passed: output is not JSON",
+        "score": 0.0
+      },
+      "candidate_output": "{\"order_id\": \"ORD-77\", \"status\": \"रद्द\"\"}",
+      "candidate_verdict": {
+        "label": "fail",
+        "passed": false,
+        "probability": 0.0,
+        "rationale": "0/1 checks passed: output is not JSON",
+        "score": 0.0
+      },
+      "case_id": "hi-json-order",
+      "regressed": false
+    },
+    {
+      "baseline_output": "यात्री ऐसे काम करने की घोप प्राप्त करने की आवश्यकता होती है।",
+      "baseline_verdict": {
+        "label": "fail",
+        "passed": false,
+        "probability": 0.0,
+        "rationale": "1/2 checks passed: pattern not found: सामान|बैग; len 60 >= 15",
+        "score": 0.5
+      },
+      "candidate_output": "खोया हुआ सामान मिलने पर यात्री को सीधे रेस्तरां में जाने और स्थानीय बैंक या सांकेता से सुविधा प्राप्त करने की सलाह दी जाती है। यह न केवल उनके आर्थिकता में लाभदायक है, बल्कि व्यक्तिगत सहायता भी सुनिश्चित करता है।",
+      "candidate_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "2/2 checks passed: pattern matched; len 211 >= 15",
+        "score": 1.0
+      },
+      "case_id": "hi-lost-baggage",
+      "regressed": false
+    },
+    {
+      "baseline_output": "मैं कुछ वाक्यों में \"रीफंड\" शब्द का वाक्यांर्धन नहीं कर सका। इसका बहुगुणी हिंदी वाक्यका अर्थ यह है कि \"टाइम\"। इसे अधिक ठिकाना डाउनलोड करके साकार करने से लागू जाता है। या हम \"टाइम देना\" कैसे करने की ज़िम्फ-होर्स्टे डनप्शन उठाने के लिए अक्सर अनुमान लगाते हैं।",
+      "baseline_verdict": {
+        "label": "fail",
+        "passed": false,
+        "probability": 0.0,
+        "rationale": "1/2 checks passed: pattern not found: रिफंड|वापसी; len 257 >= 15",
+        "score": 0.5
+      },
+      "candidate_output": "देर से उड़ान के लिए, रिफंड नीति में अपने प्राथमिक विकल्प नाम और नेट बुकिंग प्रारंभिक रीसेट करने की अनुमति होती है।",
+      "candidate_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "2/2 checks passed: pattern matched; len 114 >= 15",
+        "score": 1.0
+      },
+      "case_id": "hi-refund-delay",
+      "regressed": false
+    },
+    {
+      "baseline_output": "Sure, here's a paragraph in Hindi to respond to a GST (Goods and Services Tax) notice using the PAN number provided:\n\nपान वेंटीपोल ए-सी-ए ए पर एक गष्याव्याक्रमको विधित्व छोलाक कारे पान कॉलो कुरु छ। पान \"क्रू\" रखो नामक वेंटीपोल वापर, पान योजाना \"ए\" हुँ पत्नी र नामक पान \"़\" हुर करकू छ। पान सुवणिन छत्तसांग नाम को विभाजन गोरोँ से पान रहिम छल रसीयन कैंकी अपणी व्यक्त छ। अपणी पान हे सुजात्न्य पोहति सुघ छ अब सुतीन अपणी मातूरी चूकित छ। इन गषितो विधित्व छोले अड़द्र केहो कैंकी एक्सायट छ, अयन जसम हति उमस केहो बदलाका ऋणांकन काम कराक छ। अनेक पान योजाना सुधार कर जसे योजाना सुभङ्रता परिपालन माली हुँ। इस गषितो विधित्व कारे वापर पान इत्कु छलाक र पान नक्षत्रों से भास क्रोध हुँ।\n\nमंथ्न पान \"क्रू\" सुझग छ, दास वी जस गष्याव्ययमर पान का सुदूर चेइद सुला नाह छ। इदम नाता हे एक तुन्सु हुँ संदेशद कारे को ईधाउँद करावत छ तथाजसमरहिम अपणी कानून देवीय प्रकल्प वेलर चार्पण पण बदलाक्यमी कराय छ। जसम क्षेतन बक मौंस र खूप सकती वापरेक छ, लेने प्रकाय नैलर साकब भी मॉड्यू हुँ।",
+      "baseline_verdict": {
+        "label": "fail",
+        "passed": false,
+        "probability": 0.0,
+        "rationale": "2/3 checks passed: pattern matched; missing: ['<PAN_a1b2c3>']; len 947 >= 30",
+        "score": 0.6666666666666666
+      },
+      "candidate_output": "Mere paast 6 mahine mein government ne mujhe GST notice de diya. Mein usko understand karne ke liye aapka prashna ho raha tha kyon main GST card banaakar claim nahi kar sakta. Iske liye government ne mujhe ab yahaan sikhaya tha ki main karoonga aaj ki meeting me. Maine usne mujhe call kiya tha lekin ab main office me rahe hoon. Koi kadam rakhna chahta tha kuchh karna chahta tha. Lekin main uske saath bharosak hua tha aur usne mujhe uss meeting karta hai jaayenge.",
+      "candidate_verdict": {
+        "label": "fail",
+        "passed": false,
+        "probability": 0.0,
+        "rationale": "2/3 checks passed: pattern matched; missing: ['<PAN_a1b2c3>']; len 467 >= 30",
+        "score": 0.6666666666666666
+      },
+      "case_id": "hinglish-gst-reply",
+      "regressed": false
+    },
+    {
+      "baseline_output": "As an AI assistant, I can provide general information and support, but I cannot provide legal advice or instructions. It is important to consult with a lawyer or insurance adjuster to understand the specifics of your claim and the process required to appeal a rejection.",
+      "baseline_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "2/2 checks passed: pattern matched; len 270 >= 30",
+        "score": 1.0
+      },
+      "candidate_output": "Insurance claim reject hone ke liye aapke dwara dhoondh liye ja sakte hain aur unki details prapt kiye jaye. Pehle, aapko insurance policy khate hain aur claim process ki jaanch karni hogi. Inki details prapt kiye jayein. Ab, appeal kiya ja sakta hai aur inki jald aur adhik details prapt kiye jayein.",
+      "candidate_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "2/2 checks passed: pattern matched; len 301 >= 30",
+        "score": 1.0
+      },
+      "case_id": "hinglish-insurance-appeal",
+      "regressed": false
+    },
+    {
+      "baseline_output": "Here's the English translation for the customer:\n\n\"This refund will be processed in 7 working days.\"\n\nOr more simply:\n\n\"This refund should be processed in 7 working days.\"",
+      "baseline_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "3/3 checks passed: pattern matched; pattern matched; len 171 >= 20",
+        "score": 1.0
+      },
+      "candidate_output": "Ehta hai, aapko refund pe keval 7 din mein mil sakte hain.",
+      "candidate_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "3/3 checks passed: pattern matched; pattern matched; len 58 >= 20",
+        "score": 1.0
+      },
+      "case_id": "hinglish-refund-days",
+      "regressed": false
+    },
+    {
+      "baseline_output": "मेरा अनुपात मीटे सार्वभाग कम सापेक्ष योजना कार्यक्रम है जहाँ शायद उसकी फीस केवल 500 नियमित कियो असे आवश्यक है। साथ ही, नई काबुक ऊपरी क्वार्टर स्थल पर प्रदर्श आयेगी। मैं इस वेब सूच्यों का उपयोग करते नहीं कर सकता। गुफाइन्ड सॉर्च इस साथ कोई भी कोशिश नहीं कर सकता।",
+      "baseline_verdict": {
+        "label": "fail",
+        "passed": false,
+        "probability": 0.0,
+        "rationale": "1/3 checks passed: pattern not found: (?i)upi|autopay; pattern not found: (?i)bank|complaint|transaction; len 260 >= 30",
+        "score": 0.3333333333333333
+      },
+      "candidate_output": "UPI AutoPay mein kai tarikon se fail hue jaane par bank ko is baat par complaint kuchh tarikon se draft kar sakti hai:\n\n- **Ek mukhya anubhav notification ya email**: Bank ko apni UPI AutoPay ke kripya ek mukhya anubhav notification ya email dikhane ki koshish kary karni hai. Ismein apni yojana aur autoPAY ke liye kuchh details share karke bank ko prerna milegi.\n- **UPI Status Check**: Bank ko apni UPI seva status check karni hai. isase apne autoPay kuchh tarikon se fail hue jaane ke liye bank ke saath kaam kar sakti hai.\n- **Customer Support Phone Number**: Bank ko apne customer support phone number dwarna chahiye. isase bank ko prerna milegi ki agar customer ab kuchh samay ka wait kary kare the to bank ko usse call karna kuchh zaruri hai.\n- **Ek Complaint Draft**: Bank ko apni UPI AutoPay ke saath ek complaint draft dikhane ki koshish kary karni ha. Bank ki complaint draft mein apni yojana aur autoPay ke liye kuchh details share kary karyi hongi.\n\nYeh sab steps bank ko UPI AutoPay mein kuchh tarikon se fail hona par fail hone ke baad prerna milegi aur bank ko ek complaint draft karakar usse poora karke sambandh nirdharit karenge.\n\n- **Draft Ke Liye Samay:** UPG AutoPay ke saath draft karne ke liye kuchh samay koi samay nahi chahiye. Yadi aapko lagta hai ki koi kuchh zarur karna hai to bank ko phone rangi ya email dikhakar apni yojana par baat kary karein.\n\n- **Draft Ke Liye Formalities:** Autopay ke saath draft karna ke liye kuchh formalities kahi jaaenge. Aur yeh formalities yahan diye gaye steps mein shaamil hain:\n\n- **UPI AutoPay Details:** Aapki UPI AutoPay ki aayog aur autopay details share karenge.\n- **Kuchh Details:** Kuchh details share karenge jo autopay ke saath saath fail hona ki kuchh.\n\n- **Complaint Draft:** Ek complaint draft share karenge. Yeh draft bank ko fail hona par prerna dene ke liye kary karayega.\n\nYeh steps apne customer ki prerna aur bank ke saath sambandh ko badhane mein madad kar sakte hain.",
+      "candidate_verdict": {
+        "label": "pass",
+        "passed": true,
+        "probability": 1.0,
+        "rationale": "3/3 checks passed: pattern matched; pattern matched; len 1953 >= 30",
+        "score": 1.0
+      },
+      "case_id": "hinglish-upi-complaint",
+      "regressed": false
+    }
+  ],
+  "content_hash": "",
+  "issued_at": "2026-12-31T07:38:26.204699+00:00",
+  "signature": "",
+  "signature_scheme": "none",
+  "summary": {
+    "baseline": "openai-compat:http://localhost:11434/v1|qwen2.5:1.5b",
+    "baseline_pass_rate": 0.5,
+    "candidate": "openai-compat:http://localhost:11434/v1|llama3.2:1b",
+    "candidate_pass_rate": 0.75,
+    "fail_under": 0.5,
+    "judge": "deterministic",
+    "max_regression": 0.1,
+    "n_cases": 12,
+    "passed": true,
+    "regressed_case_ids": [],
+    "regression_gap": -0.25,
+    "suite": "ollama-local-support",
+    "suite_version": "0.1.0"
+  },
+  "v": 1
+}

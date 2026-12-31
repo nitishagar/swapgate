@@ -47,8 +47,12 @@ cd swapgate</pre>
   <pre>swapgate capture --from litellm \
   --in fixtures/traces-litellm.jsonl \
   --out /tmp/events.jsonl --redact bharat</pre>
-  <p>Reads LiteLLM payloads (<code>--from otel</code> and <code>--from secmcp</code> also work),
-  pseudonymises PII, and writes canonical events. Corrupt lines are counted and skipped.</p>
+  <p>Reads LiteLLM payloads (<code>--from otel</code> and <code>--from secmcp</code> also work)
+  and writes canonical events. Redaction is on by default (the command above selects the
+  <code>bharat</code> profile); the key comes from <code>--redact-key-env</code>,
+  <code>SWAPGATE_REDACT_KEY</code>, or a per-user <code>~/.swapgate/redact.key</code>.
+  Use <code>--redact none</code> to keep raw text (warns on stderr). Corrupt lines are
+  counted and skipped.</p>
 
   <h2>3 · Build evals (human-approved)</h2>
   <pre>swapgate build-evals --in /tmp/events.jsonl --out /tmp/suite.json --name demo
