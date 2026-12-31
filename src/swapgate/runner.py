@@ -67,7 +67,7 @@ class MockProvider:
 class OpenAICompatProvider:
     """Live provider for any OpenAI-compatible /chat/completions endpoint."""
 
-    def __init__(self, base_url: str, model: str, api_key: str = "", timeout_s: float = 60.0):
+    def __init__(self, base_url: str, model: str, api_key: str = "", timeout_s: float = 300.0):
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.api_key = api_key or os.environ.get("SWAPGATE_API_KEY", "")
@@ -113,7 +113,7 @@ class ReplayResult:
 async def replay(
     cases: list[Any],
     provider: Provider,
-    concurrency: int = 8,
+    concurrency: int = 4,
 ) -> list[ReplayResult]:
     sem = asyncio.Semaphore(max(1, concurrency))
 

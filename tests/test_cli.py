@@ -4,7 +4,8 @@ import json
 import os
 
 from conftest import FIXTURES
-from swapgate.cli import EXIT_GATE_FAIL, EXIT_OK, main
+
+from swapgate.cli import EXIT_ERROR, EXIT_GATE_FAIL, EXIT_OK, main
 from swapgate.evals import load_suite
 
 
@@ -178,3 +179,97 @@ def test_compare_unsigned_shape(tmp_path):
 def test_missing_input_is_error(tmp_path):
     assert main(["capture", "--from", "litellm", "--in", str(tmp_path / "nope.jsonl"),
                  "--out", str(tmp_path / "o.jsonl")]) != EXIT_OK
+
+
+def test_capture_redacts_by_default_without_flag(tmp_path, monkeypatch):
+    monkeypatch.delenv("SWAPGATE_REDACT_KEY", raising=False)
+    monkeypatch.setenv("HOME", str(tmp_path))
+    out = str(tmp_path / "events.jsonl")
+    assert main(["capture", "--from", "litellm",
+                 "--in", os.path.join(FIXTURES, "traces-litellm.jsonl"),
+                 "--out", out]) == EXIT_OK
+    with open(out, encoding="utf-8") as fh:
+        blob = fh.read()
+    assert "priya@example.com" not in blob
+    assert "<EMAIL_" in blob
+    key_path = tmp_path / ".swapgate" / "redact.key"
+    assert key_path.exists()
+    assert oct(key_path.stat().st_mode & 0o777) == "0o600"
+
+
+def test_capture_redact_none_warns_and_keeps_raw(tmp_path, capsys):
+    out = str(tmp_path / "events.jsonl")
+    assert main(["capture", "--from", "litellm",
+                 "--in", os.path.join(FIXTURES, "traces-litellm.jsonl"),
+                 "--out", out, "--redact", "none"]) == EXIT_OK
+    with open(out, encoding="utf-8") as fh:
+        blob = fh.read()
+    assert "priya@example.com" in blob
+    assert "raw" in capsys.readouterr().err.lower()
+
+
+def test_capture_same_key_gives_same_pseudonyms(tmp_path, monkeypatch):
+    monkeypatch.setenv("SWAPGATE_REDACT_KEY", "stable-key-value")
+    outs = []
+    for name in ("a.jsonl", "b.jsonl"):
+        path = str(tmp_path / name)
+        assert main(["capture", "--from", "litellm",
+                     "--in", os.path.join(FIXTURES, "traces-litellm.jsonl"),
+                     "--out", path, "--redact", "bharat"]) == EXIT_OK
+        with open(path, encoding="utf-8") as fh:
+            outs.append(fh.read())
+    assert outs[0] == outs[1]
+    assert "<EMAIL_" in outs[0]
+
+
+def test_capture_redact_key_env_flag_and_missing_env_errors(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("CUSTOM_REDACT_KEY", "custom-key-value")
+    out = str(tmp_path / "events.jsonl")
+    assert main(["capture", "--from", "litellm",
+                 "--in", os.path.join(FIXTURES, "traces-litellm.jsonl"),
+                 "--out", out, "--redact", "bharat",
+                 "--redact-key-env", "CUSTOM_REDACT_KEY"]) == EXIT_OK
+    with open(out, encoding="utf-8") as fh:
+        forced = fh.read()
+    monkeypatch.delenv("CUSTOM_REDACT_KEY")
+    missing = str(tmp_path / "missing.jsonl")
+    assert main(["capture", "--from", "litellm",
+                 "--in", os.path.join(FIXTURES, "traces-litellm.jsonl"),
+                 "--out", missing, "--redact", "bharat",
+                 "--redact-key-env", "CUSTOM_REDACT_KEY"]) == EXIT_ERROR
+    assert not os.path.exists(missing)
+    assert "CUSTOM_REDACT_KEY" in capsys.readouterr().err
+    monkeypatch.setenv("EMPTY_KEY", "")
+    assert main(["capture", "--from", "litellm",
+                 "--in", os.path.join(FIXTURES, "traces-litellm.jsonl"),
+                 "--out", str(tmp_path / "empty.jsonl"), "--redact", "bharat",
+                 "--redact-key-env", "EMPTY_KEY"]) == EXIT_ERROR
+    monkeypatch.setenv("SWAPGATE_REDACT_KEY", "custom-key-value")
+    via_default = str(tmp_path / "via-default.jsonl")
+    assert main(["capture", "--from", "litellm",
+                 "--in", os.path.join(FIXTURES, "traces-litellm.jsonl"),
+                 "--out", via_default, "--redact", "bharat"]) == EXIT_OK
+    with open(via_default, encoding="utf-8") as fh:
+        assert fh.read() == forced
+
+
+def test_usage_error_exits_1_not_gate_fail():
+    import subprocess
+    import sys
+
+    proc = subprocess.run([sys.executable, "-m", "swapgate.cli", "compare"],
+                          capture_output=True, text=True, check=False)
+    assert proc.returncode == EXIT_ERROR
+    assert "required" in proc.stderr
+
+
+def test_provider_network_error_is_clean_exit_1(tmp_path, capsys):
+    suite = _suite_for_compare(tmp_path)
+    code = main(["compare", "--suite", suite,
+                 "--baseline", "mock:parity",
+                 "--candidate", "openai-compat:http://127.0.0.1:9|nope",
+                 "--out", str(tmp_path / "r.json")])
+    assert code == EXIT_ERROR
+    err = capsys.readouterr().err
+    assert "error:" in err
+    assert "Traceback" not in err

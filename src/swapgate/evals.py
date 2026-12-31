@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from .cluster import Cluster, cluster_events
-from .traces import TraceEvent, last_user_text
+from .traces import TraceEvent
 
 
 @dataclass

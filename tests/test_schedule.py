@@ -1,7 +1,6 @@
 """P3: scheduler tests (due logic, claims, refusals, identity, append-only)."""
 
 import json
-import os
 import threading
 
 from swapgate import history

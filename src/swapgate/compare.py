@@ -96,7 +96,7 @@ async def compare_async(
     judge: Any,
     fail_under: float = 0.0,
     max_regression: float = 1.0,
-    concurrency: int = 8,
+    concurrency: int = 4,
 ) -> ComparisonResult:
     base_out, cand_out = await asyncio.gather(
         replay(suite.cases, baseline, concurrency),
