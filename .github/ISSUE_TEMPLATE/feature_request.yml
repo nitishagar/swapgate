@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest a focused improvement or report a gap.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        SwapGate's core stays stdlib-only and local-first. See `CONTRIBUTING.md`
+        and `README.md` for scope. Do not include real traces, PII, or secrets.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or gap
+      description: What is hard or impossible today, and who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should happen, including CLI/file-format impact if any.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing flags/tools or simpler workarounds you tried.
+    validations:
+      required: false
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Would you like to implement this?
+      options:
+        - "Yes, I can open a PR"
+        - "Maybe, with guidance"
+        - "No, just suggesting"
+    validations:
+      required: true

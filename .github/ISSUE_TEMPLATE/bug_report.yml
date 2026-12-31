@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a reproducible problem with SwapGate.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. **Do not include real production traces,
+        PII, or API keys.** Use a minimal synthetic reproducer and redact logs.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Exact commands, input JSON/JSONL (synthetic only), and output.
+      placeholder: |
+        swapgate capture --from litellm --in /tmp/sample.jsonl --out /tmp/events.jsonl
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SwapGate version
+      description: Output of `swapgate --version`.
+      placeholder: "swapgate 0.3.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, and install method (wheel/source/PyPI).
+      placeholder: "Ubuntu 24.04, Python 3.12, pip install swapgate"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Relevant logs (redacted) or notes.
+    validations:
+      required: false

@@ -61,10 +61,10 @@ swapgate compare --suite evals/suite.json \
 
   <h2>How it works</h2>
   <div class="cards">
-    <div class="card"><h3>1 · capture</h3><p>Ingest LiteLLM callbacks, OpenTelemetry GenAI spans, or sec-MCP tool-call logs. PII is pseudonymised before anything is stored.</p></div>
-    <div class="card"><h3>2 · build-evals</h3><p>Traces cluster into eval suites offline. A human reviews and approves every rubric before it can run the gate.</p></div>
+    <div class="card"><h3>1 · capture</h3><p>Ingest LiteLLM callbacks, OpenTelemetry GenAI spans, or sec-MCP tool-call logs. Redaction is on by default: matched PII patterns are pseudonymised before events are written.</p></div>
+    <div class="card"><h3>2 · build-evals</h3><p>Traces cluster into eval suites offline. A human reviews the pending suite and <code>--approve</code> finalises it; scheduled runs refuse unapproved suites.</p></div>
     <div class="card"><h3>3 · compare</h3><p>Baseline and candidate replay every case. Deterministic, LLM, or typed-decision judges score both. Regression fails the build.</p></div>
-    <div class="card"><h3>4 · receipt</h3><p>Every run emits a signed swap receipt — JSON verdict plus Markdown/HTML report — your audit trail for the model you now own.</p></div>
+    <div class="card"><h3>4 · receipt</h3><p>Every run emits a swap receipt (sign it with <code>--sign</code> or <code>--key</code>) — JSON verdict plus optional Markdown/HTML report — your audit trail for the model you now own.</p></div>
   </div>
 
   <h2>Reports</h2>
